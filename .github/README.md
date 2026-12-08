@@ -6,9 +6,9 @@ programmes can't be described in a static M3U file, because the stream URL, the 
 issued per session. On the way there it also fixes a few races that left Kodi with an empty channel list or guide
 after start-up. Everything else is upstream's addon, and its documentation in [README.md](../README.md) applies.
 
-The fork isn't meant to last. The changes are offered upstream
-([#1034](https://github.com/kodi-pvr/pvr.iptvsimple/pull/1034),
-[#1035](https://github.com/kodi-pvr/pvr.iptvsimple/pull/1035)), and every merge there makes the fork smaller.
+The fork is kept long term. The on-demand programme descriptions need it, and the changes are not pursued
+upstream any more. It follows upstream's releases by merging them, and its own changes are listed in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Catch-up through a resolver
 
@@ -46,11 +46,19 @@ up right away.
 
 Binary Kodi addons only load in the exact Kodi build they were compiled against. The releases of this fork are
 therefore built for one pinned Kodi commit, named in [`kodi-prod-xbmc-commit`](../kodi-prod-xbmc-commit), for
-two targets: the Flathub `tv.kodi.Kodi` Flatpak on Linux x86_64 (`kodi-prod-*` releases) and Kodi for Android on
-32-bit ARM, as on Fire TV sticks (`kodi-prod-android-*`). A GitHub Actions workflow builds both on every push to
-`integration/prod` and lists the sha256 in the release notes; the build scripts in [`scripts/`](../scripts) also
-run locally. Fork versions add a fourth number to upstream's (`22.6.5.2`), so Kodi offers them as an update over
-the matching upstream release.
+two targets: the Flathub `tv.kodi.Kodi` Flatpak on Linux x86_64 and Kodi for Android on 32-bit ARM, as on Fire TV
+sticks.
+
+Fork versions add a fourth number to upstream's (`22.6.5.3`), so Kodi offers them as an update over the matching
+upstream release. A release is a tag equal to the version in `pvr.iptvsimple/addon.xml.in`. For it, a GitHub
+Actions workflow builds `pvr.iptvsimple-<version>-linux.zip` and `pvr.iptvsimple-<version>-android-armv7.zip`,
+both installable in Kodi as they are, and publishes them with their sha256 and the changelog entry. It refuses a
+tag that differs from the version, is not higher than the last release or has no changelog entry. Pushes to
+`integration/prod` only build. The build scripts in [`scripts/`](../scripts) also run locally.
+
+The zips suit a Kodi repository that lists one entry per platform for the same addon id, as Kodi's official
+repository does (`pvr.iptvsimple+linux/pvr.iptvsimple-<version>.zip`, `pvr.iptvsimple+android-armv7/...`). Each
+device installs the build for its own platform.
 
 ## Licence
 

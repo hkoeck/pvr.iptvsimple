@@ -6,7 +6,7 @@
 #   Use the same xbmc commit as the Linux asset (the Fire TV runs the Kodi release of that tag) and
 #   the fork ref the Linux asset was built from, so both platforms ship the same code.
 #   Normally run by .github/workflows/kodi-prod.yml (ANDROID_SDK = the runner's preinstalled SDK
-#   plus NDK r28c via sdkmanager, homeserver-infra#508); local runs still work.
+#   plus NDK r28c via sdkmanager); local runs still work.
 #
 # Toolchain (third-party, not in any EL repo - homeserver rule 18):
 #   Android NDK r28c (28.2.13676358, the revision Kodi 22's docs/README.Android.md requires) and
@@ -19,7 +19,7 @@
 # automake for config.sub); the full native set also wants host packages (Perl FindBin for
 # openssl) the addon never uses.
 #
-# Output: $WORK/pvr.iptvsimple-<version>-<fork sha>-android-armv7.zip (one top-level folder, as
+# Output: $WORK/pvr.iptvsimple-<version>-android-armv7.zip (one top-level folder, as
 # Kodi's "Install from zip" and repositories expect) + sha256.
 set -euo pipefail
 
@@ -84,7 +84,7 @@ cp "$LIBDIR/$LIB" "$PKG/$LIB"
 file "$PKG/$LIB" | grep -q 'ELF 32-bit LSB shared object, ARM' || { echo "$LIB is not 32-bit ARM" >&2; exit 1; }
 
 # Reproducible zip: fixed mtimes (fork commit time), sorted entries, no extra attributes.
-ASSET=$WORK/$ADDON_ID-$VERSION-$FORK_SHA-android-armv7.zip
+ASSET=$WORK/$ADDON_ID-$VERSION-android-armv7.zip
 find "$WORK/pkg" -exec touch -h -d "@$COMMIT_TIME" {} +
 (cd "$WORK/pkg" && find "$ADDON_ID" -type f | LC_ALL=C sort | TZ=UTC zip -q -X -D "$ASSET" -@)
 echo "version=$VERSION fork=$FORK_SHA xbmc=$XBMC_COMMIT platform=android-armv7"

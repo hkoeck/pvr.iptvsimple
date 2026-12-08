@@ -4,15 +4,16 @@
 # Usage: scripts/build-kodi-prod.sh <full xbmc/xbmc commit sha>
 #   The commit is the one Flathub's tv.kodi.Kodi beta manifest pins
 #   (homeserver-infra/scripts/check_pvr_iptvsimple_drift.py prints it), recorded in
-#   kodi-prod-xbmc-commit. Normally run by .github/workflows/kodi-prod.yml on every push to
-#   integration/prod, which also publishes the release (homeserver-infra#508); local runs still work.
+#   kodi-prod-xbmc-commit. Normally run by .github/workflows/kodi-prod.yml, which builds on every
+#   push to integration/prod and publishes a release for a version tag; local runs still work.
 #
 # Why a script: the binary addon ABI must match the Kodi build exactly (a mismatch SIGABRTs at
 # addon load), and a reused xbmc checkout silently picks up local edits. Every run therefore
 # builds from a fresh shallow xbmc clone and a fresh build dir, and checks that the generated
 # addon.xml imports the API versions of that commit before packaging.
 #
-# Output: $WORK/pvr.iptvsimple-<version>-<fork sha>.tar.gz (addon dir as Kodi loads it) + sha256.
+# Output: $WORK/pvr.iptvsimple-<version>-linux.zip (one top-level folder, the addon dir as Kodi
+# loads it, as "Install from zip" and repositories expect) + sha256.
 set -euo pipefail
 
 XBMC_COMMIT=${1:?usage: $0 <full xbmc/xbmc commit sha>}
@@ -53,8 +54,13 @@ done
 find "$ADDON_DIR" -maxdepth 1 -name "$ADDON_ID.so*" ! -name "$LIB" -delete
 strip --strip-debug --strip-unneeded "$ADDON_DIR/$LIB"
 
-ASSET=$WORK/$ADDON_ID-$VERSION-$FORK_SHA.tar.gz
-tar -C "$WORK/install" --owner=0 --group=0 -czf "$ASSET" "$ADDON_ID"
-echo "version=$VERSION fork=$FORK_SHA xbmc=$XBMC_COMMIT"
+grep -q '<platform>linux</platform>' "$ADDON_DIR/addon.xml" || { echo "addon.xml is not linux" >&2; exit 1; }
+
+# Reproducible zip: fixed mtimes (fork commit time), sorted entries, no extra attributes.
+COMMIT_TIME=$(git -C "$REPO" log -1 --format=%ct HEAD)
+ASSET=$WORK/$ADDON_ID-$VERSION-linux.zip
+find "$ADDON_DIR" -exec touch -h -d "@$COMMIT_TIME" {} +
+(cd "$WORK/install" && find "$ADDON_ID" -type f | LC_ALL=C sort | TZ=UTC zip -q -X -D "$ASSET" -@)
+echo "version=$VERSION fork=$FORK_SHA xbmc=$XBMC_COMMIT platform=linux"
 echo "asset=$ASSET"
 sha256sum "$ASSET"
