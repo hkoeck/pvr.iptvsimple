@@ -6,8 +6,11 @@ programmes can't be described in a static M3U file, because the stream URL, the 
 issued per session. On the way there it also fixes a few races that left Kodi with an empty channel list or guide
 after start-up. Everything else is upstream's addon, and its documentation in [README.md](../README.md) applies.
 
-The fork is kept long term. The on-demand programme descriptions need it, and the changes are not pursued
-upstream any more. It follows upstream's releases by merging them, and its own changes are listed in
+The changes are offered upstream: the start-up fixes in
+[#1034](https://github.com/kodi-pvr/pvr.iptvsimple/pull/1034) (Piers) and
+[#1065](https://github.com/kodi-pvr/pvr.iptvsimple/pull/1065) (Q), catch-up through a resolver in
+[#1035](https://github.com/kodi-pvr/pvr.iptvsimple/pull/1035) (Q). Every merge there makes the fork smaller. Until
+then the fork follows upstream's releases by merging them, and its own changes are listed in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Catch-up through a resolver

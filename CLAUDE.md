@@ -3,9 +3,8 @@
 Fork of kodi-pvr/pvr.iptvsimple. What the fork adds and why: `.github/README.md`.
 Upstream's `README.md` stays untouched.
 
-- The fork is kept long term; its changes are not pursued upstream (decision 2026-12-04). Its own
-  changes go into `.github/CHANGELOG.md`, never into upstream's `pvr.iptvsimple/changelog.txt`,
-  so upstream merges stay conflict-free.
+- The fork's own changes go into `.github/CHANGELOG.md`, never into upstream's
+  `pvr.iptvsimple/changelog.txt` on `integration/prod`, so upstream merges stay conflict-free.
 - `integration/prod` is the branch the homeserver runs. A push there only builds
   (`.github/workflows/kodi-prod.yml`, zips as workflow artifacts; `*.md`-only pushes skipped).
 - A release is a tag equal to the version in `pvr.iptvsimple/addon.xml.in` (upstream's three
@@ -13,8 +12,13 @@ Upstream's `README.md` stays untouched.
   add a `## <version>` entry to `.github/CHANGELOG.md`; then push the tag. The workflow checks it
   first (`scripts/check-release-tag.sh`, also runnable locally) and publishes one release with the
   Linux and Android zips, their `.sha256` files and the changelog entry. The server pins it by sha256.
-- The upstream PR branches (`feature/resolver-catchup-mode`, `fix/shutdown-race-and-missing-lock`)
-  are no longer pursued. Anything visible upstream needs the user's consent to the exact text.
+- Upstream PRs come from their own branches, never from `integration/prod`:
+  `fix/shutdown-race-and-missing-lock` (#1034, Piers), `fix/shutdown-race-and-missing-lock-q` (#1065, Q),
+  `feature/resolver-catchup-mode` (#1035, Q). Their version bumps and changelog entries follow upstream's
+  rules. Opening, updating or commenting on them upstream needs the user's consent to the exact text.
+- When an upstream release contains a fork change, merge that release into `integration/prod` and
+  release the fork above it (upstream 22.7.1 → fork 22.7.1.1) before it reaches Kodi's official
+  repository: the Fire TV takes a higher official version over the internal repository's.
 - Remotes: `origin` = hkoeck fork, `upstream` = kodi-pvr. Both use HTTPS with the `gh` credential helper.
 
 ## Local build and test
