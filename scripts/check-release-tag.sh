@@ -4,7 +4,7 @@
 # Usage: scripts/check-release-tag.sh <tag>
 #   Run by .github/workflows/kodi-prod.yml for every pushed version tag (needs all tags fetched);
 #   runs locally too. A tag passes when
-#   - it is a fork version: upstream's three numbers plus a fourth (22.6.5.3),
+#   - it is a fork version: four numbers (22.106.5.4, see .github/README.md, "Releases"),
 #   - it equals the version in pvr.iptvsimple/addon.xml.in at the tagged commit,
 #   - it is higher than every other fork version tag, so Kodi offers it as an update,
 #   - .github/CHANGELOG.md has a "## <tag>" entry, which becomes the release notes.

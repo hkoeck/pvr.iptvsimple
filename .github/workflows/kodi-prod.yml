@@ -2,7 +2,7 @@
 # Android (armeabi-v7a, Fire TV) are built against the xbmc commit in kodi-prod-xbmc-commit.
 #
 # - A push to integration/prod only builds; the zips are kept as workflow artifacts.
-# - A version tag (22.6.5.3) is checked first by scripts/check-release-tag.sh (tag = version in
+# - A version tag (22.106.5.4) is checked first by scripts/check-release-tag.sh (tag = version in
 #   addon.xml.in, higher than the last release, changelog entry present) and must be on
 #   integration/prod. Then both are built and published as one release: both zips, a .sha256 file
 #   per zip, and the .github/CHANGELOG.md entry plus the sha256 sums as notes.

@@ -52,8 +52,16 @@ therefore built for one pinned Kodi commit, named in [`kodi-prod-xbmc-commit`](.
 two targets: the Flathub `tv.kodi.Kodi` Flatpak on Linux x86_64 and Kodi for Android on 32-bit ARM, as on Fire TV
 sticks.
 
-Fork versions add a fourth number to upstream's (`22.6.5.3`), so Kodi offers them as an update over the matching
-upstream release. A release is a tag equal to the version in `pvr.iptvsimple/addon.xml.in`. For it, a GitHub
+Kodi always installs the highest version any enabled repository offers, and Kodi's official repository carries
+upstream's builds of this addon for Android. A fork version therefore has to stay above every upstream release of
+the same Kodi major version. It is `<major>.<100 + upstream minor>.<upstream patch>.<fork release>`: upstream
+22.6.5 plus fork release 4 is `22.106.5.4`, and after merging upstream 22.7.1 the next release is `22.107.1.1`.
+The base stays readable, the version rises with every upstream rise, and no upstream 22.x release overtakes it.
+
+This cannot be undone. Kodi never downgrades an addon, so once a device has a `22.1xx` version installed, going
+back to upstream's addon needs an uninstall on that device.
+
+A release is a tag equal to the version in `pvr.iptvsimple/addon.xml.in`. For it, a GitHub
 Actions workflow builds `pvr.iptvsimple-<version>-linux.zip` and `pvr.iptvsimple-<version>-android-armv7.zip`,
 both installable in Kodi as they are, and publishes them with their sha256 and the changelog entry. It refuses a
 tag that differs from the version, is not higher than the last release or has no changelog entry. Pushes to
